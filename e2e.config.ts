@@ -49,7 +49,9 @@ export default {
       }),
       app: {
         url: "http://127.0.0.1:3000",
-        readyUrl: "http://127.0.0.1:3000",
+        // The document request waits on Vite's dependency bundle. The readiness
+        // probe allows 2 seconds, so it asks for the icon instead.
+        readyUrl: "http://127.0.0.1:3000/favicon.ico",
         command: {
           executable: "nub",
           args: ["scripts/e2e/stack.ts"],

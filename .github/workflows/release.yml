@@ -59,7 +59,7 @@ jobs:
       - name: Set up Nub
         uses: nubjs/setup-nub@v0
         with:
-          nub-version: 0.11.1
+          nub-version: 0.11.2
           node-version-file: .nvmrc
           cache-dependency-path: nub.lock
 
@@ -118,7 +118,7 @@ jobs:
       - name: Set up Nub
         uses: nubjs/setup-nub@v0
         with:
-          nub-version: 0.11.1
+          nub-version: 0.11.2
           node-version-file: .nvmrc
           cache-dependency-path: nub.lock
 
@@ -148,6 +148,9 @@ jobs:
             # Alchemy's Node export for this subpath is the TypeScript source.
             !node_modules/**/alchemy/src/Runtime/Bootstrap/**
             !node_modules/**/alchemy/src/Runtime/Bootstrap/**/*.ts
+            # The worker export of @alchemy.run/cloudflare is the TypeScript source.
+            !node_modules/**/@alchemy.run/cloudflare/src/**
+            !node_modules/**/@alchemy.run/cloudflare/src/**/*.ts
             # The deploy-time Vite build loads these TanStack Start entries.
             !node_modules/**/@tanstack/react-start/dist/plugin/default-entry/**
             !node_modules/**/@tanstack/react-start/dist/plugin/default-entry/**/*.ts

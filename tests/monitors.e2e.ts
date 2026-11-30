@@ -2,7 +2,7 @@ import { test } from "@e2e-dev/web"
 import { describe, expect } from "e2e"
 import { sessionCookies, signInWithEmailOtp } from "./support/session"
 
-describe("endpoint monitors", { requires: ["browser"] }, () => {
+describe("endpoint monitors", { platforms: ["web"] }, () => {
   test("create an endpoint monitor through the dashboard form", async ({
     app,
     screen,
