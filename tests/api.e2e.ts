@@ -5,7 +5,7 @@ import { signInWithEmailOtp } from "./support/session"
 
 const quotedUrl = `https://example.com/${crypto.randomUUID()}/o'reilly`
 
-describe("app API", { requires: ["browser"] }, () => {
+describe("app API", { platforms: ["web"] }, () => {
   test("anonymous monitor and infra requests are rejected", async () => {
     const monitors = await request("/api/endpoint-monitors")
     const infra = await request("/api/infra-metadata")

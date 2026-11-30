@@ -1,7 +1,7 @@
 import { test } from "@e2e-dev/web"
 import { describe, expect } from "e2e"
 
-describe("dashboard", { requires: ["browser"] }, () => {
+describe("dashboard", { platforms: ["web"] }, () => {
   test("dashboard shows endpoint monitors heading and create action", async ({
     app,
     screen,
