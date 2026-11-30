@@ -52,8 +52,19 @@ jobs:
           nub run build
           nub prune --prod
 
+      # alchemy plan evaluates the stack. The app requires this value and the dry run
+      # has no dotenv file. Generate it here. Do not store it.
+      - name: Create a plan-time auth secret
+        id: plan-secret
+        run: |
+          secret=$(openssl rand -hex 32)
+          echo "::add-mask::$secret"
+          echo "value=$secret" >> "$GITHUB_OUTPUT"
+
       - name: Dry-run publish to alchemy.new
         uses: SolZeroAI/alchemy-new-publish-action@v1
+        env:
+          BETTER_AUTH_SECRET: ${{ steps.plan-secret.outputs.value }}
         with:
           version: 0.0.0-dry-run
           dry-run: true
