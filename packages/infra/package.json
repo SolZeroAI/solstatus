@@ -36,7 +36,7 @@
     "infra:up": "alchemy deploy ./src/alchemy.run.ts --stage dev",
     "infra:destroy": "alchemy destroy ./src/alchemy.run.ts --stage dev",
     "infra:plan": "alchemy plan ./src/alchemy.run.ts --stage dev",
-    "dev": "node --env-file-if-exists=../../.env ../../node_modules/alchemy/bin/cli.js dev ./src/alchemy.run.ts --stage dev",
+    "dev": "nub --env-file-if-exists=../../.env exec alchemy dev ./src/alchemy.run.ts --stage dev",
     "db:generate": "drizzle-kit generate",
     "db:studio": "drizzle-kit studio",
     "types": "tsrs"

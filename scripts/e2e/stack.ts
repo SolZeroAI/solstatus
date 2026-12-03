@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process"
 import { randomBytes, randomUUID } from "node:crypto"
-import { existsSync, mkdirSync, realpathSync, rmSync } from "node:fs"
+import { existsSync, mkdirSync, rmSync } from "node:fs"
 import { createConnection } from "node:net"
 import { resolve } from "node:path"
 
@@ -75,14 +75,15 @@ const sensitiveValues = Object.entries(process.env).flatMap(([name, value]) =>
 const redact = (chunk: Buffer) =>
   sensitiveValues.reduce((text, value) => text.replaceAll(value, "[redacted]"), chunk.toString())
 
-const alchemyBin = realpathSync(resolve("node_modules/alchemy/bin/cli.js"))
 const entry = resolve("packages/infra/src/alchemy.run.ts")
 
 console.log(
   `Alchemy dev local emulation on ports ${ownedPorts.join(", ")} with state .e2e/runs/${runId}`,
 )
 
-const child = spawn(process.execPath, [alchemyBin, "dev", entry, "--stage", "dev"], {
+// This process already applied .env and then removed deploy tokens. --no-env-file
+// stops the child from reading that file again and putting the tokens back.
+const child = spawn("nub", ["--no-env-file", "exec", "alchemy", "dev", entry, "--stage", "dev"], {
   cwd: runDir,
   env,
   detached: true,
