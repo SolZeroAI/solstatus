@@ -100,7 +100,7 @@
     "tsrs": {
       "source": "./.agents/skills/tsrs",
       "sourceType": "local",
-      "computedHash": "4e7b7d621094d4129109e454cd6cb38d7168e400faa0fcf8d99c3b3b1c663deb"
+      "computedHash": "426eaba4699873fabaed4b68ee894f6a6d08851c82f279a77c5ed71a8b64bd8c"
     },
     "workers-best-practices": {
       "source": "cloudflare/skills",
