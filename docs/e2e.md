@@ -31,11 +31,12 @@ nub run test:e2e:cache-strict
 Pass `--changed-since` to `nub exec e2e` directly. Do not write `nub run test -- --changed-since`.
 e2e treats a flag after `--` as a test file.
 
-`scripts/e2e/stack.ts` starts `alchemy dev packages/infra/src/alchemy.run.ts --stage dev` with
-its working directory at `.e2e/runs/<uuid>`. Local D1, KV, and Alchemy state stay in that
+`scripts/e2e/stack.ts` starts `nub exec alchemy dev packages/infra/src/alchemy.run.ts --stage dev`
+with its working directory at `.e2e/runs/<uuid>`. Local D1, KV, and Alchemy state stay in that
 directory. The launcher stops its processes and removes the directory on exit. It does not call
-`alchemy deploy` or `alchemy destroy`, and it does not read `CLOUDFLARE_API_TOKEN`. Ports 3000,
-8787, and 8788 must be free.
+`alchemy deploy` or `alchemy destroy`, and it does not read `CLOUDFLARE_API_TOKEN`. The child
+runs with `nub --no-env-file`, so a later read of `.env` cannot restore those tokens. Ports
+3000, 8787, and 8788 must be free.
 
 `BETTER_AUTH_SECRET` comes from the environment or `.env`. When both are empty, the launcher
 generates one for that run.
