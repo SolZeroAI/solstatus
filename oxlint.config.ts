@@ -37,6 +37,11 @@ export default defineConfig({
     // solzero/prevent-dynamic-imports rejects the Vite plugin imports.
     // solzero/no-manual-effect-channels rejects the runApi callback contract.
     // effect/effect-run-in-body rejects Effect.runPromise in runApi, which is the client boundary.
+    // effect/prefer-effect-is rejects `typeof window === "undefined"`, the SSR guard in active-theme.
+    // effect/prefer-effect-fn rejects SolStatusProgram, which is the Alchemy stack body.
+    // effect/prefer-arr-match, effect/no-length-comparison, effect/avoid-native-object-helpers,
+    // effect/avoid-direct-json, and effect/prefer-arr-sort rewrite charts, handlers, and the
+    // shared e2e files. scripts/e2e/models.ts and scripts/e2e/filters.ts stay identical across repos.
     "effect/throw-in-effect-gen": "error",
     "effect/avoid-any": "error",
     "effect/avoid-ts-ignore": "error",
@@ -78,6 +83,15 @@ export default defineConfig({
     "effect/effect-promise-vs-trypromise": "error",
     "effect/effect-catchall-default": "error",
     "effect/avoid-expect-in-if": "error",
+    // Schema, Option, and Predicate already use namespace imports.
+    "effect/prefer-namespace-imports": "error",
+    // Effect.gen does not yield inside a for loop.
+    "effect/yield-in-for-loop": "error",
+    // Boolean schema fields already use an is/has/can prefix, and maybe* is unused.
+    "effect/require-is-prefix-for-boolean-schema-field": "error",
+    "effect/maybe-prefix-requires-option": "error",
+    // No Effect.forEach, Effect.all, or Effect.validate hides its concurrency.
+    "effect/require-effect-concurrency": "error",
   },
   overrides: [
     {
@@ -85,6 +99,13 @@ export default defineConfig({
       // React Compiler skips this component. The rule reports that skip, not a defect here.
       files: ["packages/app/src/components/data-table/data-table.tsx"],
       rules: { "react/incompatible-library": "off" },
+    },
+    {
+      // The dashboard API already logs with Effect.log* and Effect.withSpan.
+      // Monitor workers and the OTP log stay on console: the worker log is the local
+      // delivery path, and those files are not Effect programs.
+      files: ["packages/app/src/server/**"],
+      rules: { "solzero/use-effect-otel": "error" },
     },
     {
       // Config files, scripts, the CLI entry, tests, and the Alchemy stack run in Node before an
