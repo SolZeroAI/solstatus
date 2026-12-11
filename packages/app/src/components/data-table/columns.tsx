@@ -9,12 +9,10 @@ import type { EndpointMonitor } from "@/server/api/schemas"
 import { DataTableColumnHeader } from "./column-header"
 import { EndpointMonitorDetailDrawer } from "./endpoint-monitor-detail-drawer"
 
-// Helper function for date formatting
 const formatDate = (value: string | number | Date | null | undefined): string => {
   if (value) {
     const date = new Date(value)
 
-    // Check if the date is valid after parsing
     if (!Number.isNaN(date.getTime())) {
       return date.toLocaleDateString()
     }
@@ -104,7 +102,6 @@ export const columns: AppColumnDef<EndpointMonitor>[] = [
     cell: ({ row }) => {
       const failures = row.original.consecutiveFailures
 
-      // Center the content
       return (
         <div className="text-center">
           {failures === 1 ? (
@@ -114,7 +111,6 @@ export const columns: AppColumnDef<EndpointMonitor>[] = [
           ) : failures !== null && failures >= 2 ? (
             <Badge variant="destructive">{failures}</Badge>
           ) : (
-            // Display 0 or — normally
             <span>{failures ?? "—"}</span>
           )}
         </div>
