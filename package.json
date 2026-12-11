@@ -92,7 +92,6 @@
     "pngjs": "7.0.0",
     "tegami": "1.5.0",
     "tsrs": "7.1.0-beta.tsrs7",
-    "tsx": "^4.20.3",
     "typescript": "7.0.2",
     "wrangler": "^4.22.0"
   },
