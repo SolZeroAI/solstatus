@@ -12,82 +12,10 @@ import {
 import type React from "react"
 import { memo, useMemo } from "react"
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
-import { chartTimeDomain } from "@/lib/chart-time-domain"
+import { chartTimeDomain, getTimeBucketStart } from "@/lib/chart-time-domain"
 import type { TimeRange, UptimeCheck } from "@/server/api/schemas"
 import { PolkaDots } from "./bg-patterns/polka-dots"
 import { ChartLoadingOverlay } from "./chart-loading-overlay"
-
-const getTimeBucketStart = (timestampMs: number, range: TimeRange): number => {
-  const date = new Date(timestampMs)
-
-  switch (range) {
-    case "30m": {
-      // 30 second buckets for 30 minutes
-      const seconds = date.getSeconds()
-      const roundedSeconds = Math.floor(seconds / 30) * 30
-      const startOfMin = startOfMinute(date)
-      startOfMin.setSeconds(roundedSeconds, 0)
-
-      return getUnixTime(startOfMin)
-    }
-
-    case "1h": {
-      return getUnixTime(startOfMinute(date))
-    }
-
-    case "3h": {
-      // 2 minute buckets for 3 hours
-      const minutes = date.getMinutes()
-      const roundedMinutes = Math.floor(minutes / 2) * 2
-      const startOfHr = startOfHour(date)
-      startOfHr.setMinutes(roundedMinutes, 0, 0)
-
-      return getUnixTime(startOfHr)
-    }
-
-    case "6h": {
-      // 5 minute buckets for 6 hours
-      const minutes = date.getMinutes()
-      const roundedMinutes = Math.floor(minutes / 5) * 5
-      const startOfHr = startOfHour(date)
-      startOfHr.setMinutes(roundedMinutes, 0, 0)
-
-      return getUnixTime(startOfHr)
-    }
-
-    case "1d": {
-      const minutes = date.getMinutes()
-      const roundedMinutes = Math.floor(minutes / 15) * 15
-      const startOfHr = startOfHour(date)
-      startOfHr.setMinutes(roundedMinutes, 0, 0)
-
-      return getUnixTime(startOfHr)
-    }
-
-    case "2d": {
-      // 30 minute buckets for 2 days
-      const minutes = date.getMinutes()
-      const roundedMinutes = Math.floor(minutes / 30) * 30
-      const startOfHr = startOfHour(date)
-      startOfHr.setMinutes(roundedMinutes, 0, 0)
-
-      return getUnixTime(startOfHr)
-    }
-
-    case "7d": {
-      const hours = date.getHours()
-      const roundedHours = Math.floor(hours / 2) * 2
-      const startOfDy = startOfDay(date)
-      startOfDy.setHours(roundedHours, 0, 0, 0)
-
-      return getUnixTime(startOfDy)
-    }
-
-    default: {
-      return Math.floor(timestampMs / 1000) // Fallback, should not happen
-    }
-  }
-}
 
 interface ProcessedUptimeDataPoint {
   timeBucket: number
