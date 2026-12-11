@@ -74,18 +74,12 @@ importers:
       '@types/node':
         specifier: ^24.12.4
         version: 24.19.2
-      '@types/pngjs':
-        specifier: 6.0.5
-        version: 6.0.5
       ai:
         specifier: 7.0.186
         version: 7.0.186(zod@4.6.7)
       e2e:
         specifier: 0.26.1
         version: 0.26.1(@ai-sdk/anthropic@4.0.107(zod@4.6.7))(@ai-sdk/openai@4.0.122(zod@4.6.7))(ai@7.0.186(zod@4.6.7))
-      jpeg-js:
-        specifier: 0.4.4
-        version: 0.4.4
       lefthook:
         specifier: ^2.2.2
         version: 2.2.2
@@ -98,9 +92,6 @@ importers:
       oxlint-plugin-solzero:
         specifier: ^0.1.0
         version: 0.1.0(oxlint@1.96.0)
-      pngjs:
-        specifier: 7.0.0
-        version: 7.0.0
       tegami:
         specifier: 1.5.0
         version: 1.5.0
@@ -3248,9 +3239,6 @@ packages:
   '@types/node@24.19.2':
     resolution: {integrity: sha512-93d49wCWJkCyN87MxLpNN6KXPCwFw7bVUg79mGUV1OS40JGWwVCr8n61DXCSqz7CV6/VfPkb7xec7uP2M+QHWQ==}
 
-  '@types/pngjs@6.0.5':
-    resolution: {integrity: sha512-0k5eKfrA83JOZPppLtS2C7OUtyNAl2wKNxfyYl9Q5g9lPkgBl/9hNyAu6HuEH2J4XmIv2znEpkDd0SaZVxW6iQ==}
-
   '@types/react-dom@19.3.0':
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
     peerDependencies:
@@ -4123,9 +4111,6 @@ packages:
 
   jose@6.2.16:
     resolution: {integrity: sha512-4LSJpbuBuPdGrONCdZUy0xnxtLf8eEz+EY0SMXdHQEBU7bgUHDVblU/JAjryv3wID9/LK7/YuwFwq+AQNfMscQ==}
-
-  jpeg-js@0.4.4:
-    resolution: {integrity: sha512-WZzeDOEtTOBK4Mdsar0IqEU5sMr3vSV2RqkAIzUEV2BHnUfKGyswWFPFwK5EeDo93K3FohSHbLAjj0s1Wzd+dg==}
 
   js-base64@3.9.6:
     resolution: {integrity: sha512-LjkzbLtU6Lx6fjXMYGEACEB7rdtqZtxkBe9aS1ZpDNUyWgUivw3yBEIhQ37OVygJYRt+C+9e9fVT8PpFzH2Hww==}
@@ -7162,10 +7147,6 @@ snapshots:
     dependencies:
       undici-types: 7.24.6
 
-  '@types/pngjs@6.0.5':
-    dependencies:
-      '@types/node': 24.19.2
-
   '@types/react-dom@19.3.0(@types/react@19.3.0)':
     dependencies:
       '@types/react': 19.3.0
@@ -7828,8 +7809,6 @@ snapshots:
   jiti@2.7.0: {}
 
   jose@6.2.16: {}
-
-  jpeg-js@0.4.4: {}
 
   js-base64@3.9.6: {}
 
