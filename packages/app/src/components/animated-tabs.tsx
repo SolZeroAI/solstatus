@@ -46,10 +46,8 @@ const TabsList = React.forwardRef<
   }, [])
 
   useEffect(() => {
-    // Initial update
     const timeoutId = setTimeout(updateIndicator, 0)
 
-    // Event listeners
     window.addEventListener("resize", updateIndicator)
     const observer = new MutationObserver(updateIndicator)
 

@@ -30,7 +30,6 @@ import {
 } from "@/registry/new-york-v4/ui/tooltip"
 import { TimeRange, type UptimeCheck } from "@/server/api/schemas"
 
-// Helper function to calculate default time range based on monitor age
 const noChecks: readonly UptimeCheck[] = []
 
 function calculateDefaultTimeRange(createdAt: Date): TimeRange {

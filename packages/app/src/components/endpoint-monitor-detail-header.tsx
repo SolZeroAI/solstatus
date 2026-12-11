@@ -21,9 +21,8 @@ interface WebsiteDetailHeaderProps {
   endpointMonitor: EndpointMonitor
 }
 
-// Creatively format URLs based on length
+// Keep the hostname and the end of a long path so the detail header stays on one line.
 function formatUrl(url: string, maxLength: number): string {
-  // If URL is short enough, return as-is
   if (url.length <= maxLength) {
     return url
   }
@@ -31,22 +30,17 @@ function formatUrl(url: string, maxLength: number): string {
   try {
     const urlObj = new URL(url)
 
-    // Start with just the hostname (FQDN)
     let formatted = urlObj.hostname
 
-    // If we have a pathname and it's not just "/"
     if (urlObj.pathname && urlObj.pathname !== "/") {
       const pathParts = urlObj.pathname.split("/").filter(Boolean)
 
-      // Calculate remaining space for path
-      const remainingSpace = maxLength - formatted.length - 3 // -3 for "..."
+      const remainingSpace = maxLength - formatted.length - 3 // room for "..."
 
       if (remainingSpace > 0 && pathParts.length > 0) {
-        // Try to show the most specific (last) parts of the path
         let pathToShow = ""
         let isPartialPath = false
 
-        // Start from the end and work backwards
         for (let i = pathParts.length - 1; i >= 0; i--) {
           const part = pathParts[i]
           const tentativePath = i === pathParts.length - 1 ? `/${part}` : `/${part}${pathToShow}`
@@ -54,16 +48,14 @@ function formatUrl(url: string, maxLength: number): string {
           if (tentativePath.length <= remainingSpace) {
             pathToShow = tentativePath
 
-            // Check if we've included all parts
             if (i === 0) {
               isPartialPath = false
             } else {
               isPartialPath = true
             }
           } else {
-            // If even one segment is too long, truncate it
             if (pathToShow === "") {
-              const truncatedPart = part.substring(0, Math.max(0, remainingSpace - 4)) // -4 for "/..."
+              const truncatedPart = part.substring(0, Math.max(0, remainingSpace - 4)) // room for "/..."
               pathToShow = `/${truncatedPart}...`
             }
 
@@ -72,7 +64,6 @@ function formatUrl(url: string, maxLength: number): string {
           }
         }
 
-        // Add ellipsis at the beginning only if we're showing a partial path
         if (isPartialPath && pathToShow && !pathToShow.includes("...")) {
           formatted += `/...${pathToShow}`
         } else {
@@ -83,7 +74,6 @@ function formatUrl(url: string, maxLength: number): string {
 
     return formatted
   } catch {
-    // If URL parsing fails, just truncate the original
     return `${url.substring(0, maxLength - 3)}...`
   }
 }
