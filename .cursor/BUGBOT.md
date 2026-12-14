@@ -141,14 +141,14 @@ Draft pull requests do not run the e2e job.
 Master uses Cloudflare Workers, D1, KV, and a Durable Object for monitor alarms.
 Declared versions on this master:
 
-- Effect `4.2.0`
+- Effect `4.2.1`
 - Alchemy `2.0.0-beta.88`
 - better-auth `^1.2.12` in `@solstatus/app`
 - wrangler `^4.22.0`
 - drizzle-orm `1.0.0-rc.5-ab785fc`
 - Zod `4.6.7`
 - TypeScript `7.0.2`
-- Nub `0.11.3`
+- Nub `0.11.4`
 
 There is no Clerk.
 Do not recommend Clerk.
