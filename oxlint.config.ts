@@ -42,6 +42,12 @@ export default defineConfig({
     // effect/prefer-arr-match, effect/no-length-comparison, effect/avoid-native-object-helpers,
     // effect/avoid-direct-json, and effect/prefer-arr-sort rewrite charts, handlers, and the
     // shared e2e files. scripts/e2e/models.ts and scripts/e2e/filters.ts stay identical across repos.
+    // effect/use-clock-service rejects Date in the charts and the monitor workers.
+    // effect/avoid-native-fetch rejects fetch in those workers and in the e2e helpers.
+    // effect/avoid-sync-fs rejects the e2e config and session helper, which run before an Effect runtime.
+    // effect/casting-awareness rejects the SAFETY casts in scripts/e2e/models.ts and stack-options.
+    // effect/require-schema-type-alias wants unread aliases for the request schemas.
+    // effect/no-service-constructor-imports treats every local make* import as an Effect service.
     "effect/throw-in-effect-gen": "error",
     "effect/avoid-any": "error",
     "effect/avoid-ts-ignore": "error",
@@ -92,6 +98,17 @@ export default defineConfig({
     "effect/maybe-prefix-requires-option": "error",
     // No Effect.forEach, Effect.all, or Effect.validate hides its concurrency.
     "effect/require-effect-concurrency": "error",
+    // These already hold. Object and {}, chained assertions, Reflect, module mocks,
+    // and runtime typeof (other than an undefined existence probe) stay out.
+    "effect/avoid-object-type": "error",
+    "effect/no-chained-type-assertions": "error",
+    "effect/no-conditional-empty-object-spread": "error",
+    "effect/no-module-mocking": "error",
+    "effect/no-reflect-apply": "error",
+    "effect/no-reflect-get": "error",
+    "effect/no-widen-then-assert": "error",
+    "effect/no-known-value-widening": "error",
+    "effect/no-runtime-typeof": "error",
   },
   overrides: [
     {
