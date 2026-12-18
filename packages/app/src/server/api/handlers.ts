@@ -6,12 +6,13 @@ import {
   MonitorTriggerNotInitializedError,
   PRE_ID,
 } from "@solstatus/common/utils"
-import { subDays, subHours, subMinutes, subWeeks } from "date-fns"
+import { subDays } from "date-fns"
 import { and, asc, count, desc, eq, gt, isNotNull, like, or, sql } from "drizzle-orm"
 import * as Effect from "effect/Effect"
 import * as Layer from "effect/Layer"
 import * as Schedule from "effect/Schedule"
 import { HttpApiBuilder } from "effect/http-api"
+import { timeRangeWindow } from "@/lib/chart-time-domain"
 import { getWorkerEnv } from "@/lib/worker-env"
 import { Api } from "./api"
 import {
@@ -68,22 +69,7 @@ function stripProtocol(url: string) {
 }
 
 function rangeStart(range: TimeRange, now: Date) {
-  switch (range) {
-    case "30m":
-      return subMinutes(now, 30)
-    case "1h":
-      return subHours(now, 1)
-    case "3h":
-      return subHours(now, 3)
-    case "6h":
-      return subHours(now, 6)
-    case "1d":
-      return subDays(now, 1)
-    case "2d":
-      return subDays(now, 2)
-    case "7d":
-      return subWeeks(now, 1)
-  }
+  return timeRangeWindow(range, now).start
 }
 
 const findMonitor = (id: string) =>

@@ -1,18 +1,8 @@
-import {
-  format,
-  getUnixTime,
-  startOfDay,
-  startOfHour,
-  startOfMinute,
-  subDays,
-  subHours,
-  subMinutes,
-  subWeeks,
-} from "date-fns"
+import { format, getUnixTime } from "date-fns"
 import type React from "react"
 import { memo, useMemo } from "react"
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
-import { chartTimeDomain, getTimeBucketStart } from "@/lib/chart-time-domain"
+import { chartTimeDomain, getTimeBucketStart, timeRangeWindow } from "@/lib/chart-time-domain"
 import type { TimeRange, UptimeCheck } from "@/server/api/schemas"
 import { PolkaDots } from "./bg-patterns/polka-dots"
 import { ChartLoadingOverlay } from "./chart-loading-overlay"
@@ -39,51 +29,8 @@ const processUptimeData = (
   data: readonly UptimeCheck[],
   range: TimeRange,
 ): ProcessedUptimeDataPoint[] => {
-  const now = Date.now()
-  let startTime: Date
-  const endTime = new Date(now)
-  let intervalMinutes: number
-  let expectedPoints: number
-
-  switch (range) {
-    case "30m":
-      startTime = subMinutes(endTime, 30)
-      intervalMinutes = 0.5 // 30 seconds
-      expectedPoints = 60 // 30 minutes / 30 seconds
-      break
-    case "1h":
-      startTime = subHours(endTime, 1)
-      intervalMinutes = 1
-      expectedPoints = 60
-      break
-    case "3h":
-      startTime = subHours(endTime, 3)
-      intervalMinutes = 2
-      expectedPoints = 90 // 3 * (60 / 2)
-      break
-    case "6h":
-      startTime = subHours(endTime, 6)
-      intervalMinutes = 5
-      expectedPoints = 72 // 6 * (60 / 5)
-      break
-    case "1d":
-      startTime = subDays(endTime, 1)
-      intervalMinutes = 15
-      expectedPoints = 96 // 24 * (60 / 15)
-      break
-    case "2d":
-      startTime = subDays(endTime, 2)
-      intervalMinutes = 30
-      expectedPoints = 96 // 2 * 24 * (60 / 30)
-      break
-    case "7d":
-      startTime = subWeeks(endTime, 1)
-      intervalMinutes = 120 // 2 hours
-      expectedPoints = 84 // 7 * (24 / 2)
-      break
-    default:
-      throw new Error("Invalid time range")
-  }
+  const endTime = new Date()
+  const { start: startTime, intervalMs, pointCount } = timeRangeWindow(range, endTime)
 
   const aggregatedData: {
     [key: number]: {
@@ -91,11 +38,9 @@ const processUptimeData = (
     }
   } = {}
 
-  // Aggregate checks into time buckets
   for (const check of data) {
     const bucketStartSeconds = getTimeBucketStart(new Date(check.timestamp).getTime(), range)
 
-    // Only include data within the selected time range
     if (bucketStartSeconds * 1000 >= startTime.getTime()) {
       if (!aggregatedData[bucketStartSeconds]) {
         aggregatedData[bucketStartSeconds] = { checks: [] }
@@ -106,68 +51,16 @@ const processUptimeData = (
   }
 
   const processedData: ProcessedUptimeDataPoint[] = []
-  let currentBucketTime = startTime
-
-  // Align start time to the beginning of its bucket based on range
-  switch (range) {
-    case "30m": {
-      const seconds = startTime.getSeconds()
-      currentBucketTime = startOfMinute(startTime)
-      currentBucketTime.setSeconds(Math.floor(seconds / 30) * 30, 0)
-      break
-    }
-
-    case "1h":
-      currentBucketTime = startOfMinute(startTime)
-      break
-    case "3h": {
-      const startMinutes = startTime.getMinutes()
-      currentBucketTime = startOfHour(startTime)
-      currentBucketTime.setMinutes(Math.floor(startMinutes / 2) * 2, 0, 0)
-      break
-    }
-
-    case "6h": {
-      const startMinutes = startTime.getMinutes()
-      currentBucketTime = startOfHour(startTime)
-      currentBucketTime.setMinutes(Math.floor(startMinutes / 5) * 5, 0, 0)
-      break
-    }
-
-    case "1d": {
-      const startMinutes = startTime.getMinutes()
-      currentBucketTime = startOfHour(startTime)
-      currentBucketTime.setMinutes(Math.floor(startMinutes / 15) * 15, 0, 0)
-      break
-    }
-
-    case "2d": {
-      const startMinutes = startTime.getMinutes()
-      currentBucketTime = startOfHour(startTime)
-      currentBucketTime.setMinutes(Math.floor(startMinutes / 30) * 30, 0, 0)
-      break
-    }
-
-    case "7d": {
-      const startHours = startTime.getHours()
-      currentBucketTime = startOfDay(startTime)
-      currentBucketTime.setHours(Math.floor(startHours / 2) * 2, 0, 0, 0)
-      break
-    }
-  }
-
+  let currentBucketTime = new Date(getTimeBucketStart(startTime.getTime(), range) * 1000)
   const alignedStartTimeMs = currentBucketTime.getTime()
 
-  // Iterate through expected time buckets
-  for (let i = 0; i < expectedPoints; i++) {
+  for (let i = 0; i < pointCount; i++) {
     const currentBucketTimestampSeconds = getUnixTime(currentBucketTime)
 
-    // Stop if we go past the current time
     if (currentBucketTime > endTime) {
       break
     }
 
-    // Ensure we only process buckets within the aligned range
     if (currentBucketTimestampSeconds * 1000 >= alignedStartTimeMs) {
       const bucketData = aggregatedData[currentBucketTimestampSeconds]
       let count2xx = 0
@@ -272,8 +165,7 @@ const processUptimeData = (
       })
     }
 
-    // Move to the next bucket time
-    currentBucketTime = new Date(currentBucketTime.getTime() + intervalMinutes * 60000)
+    currentBucketTime = new Date(currentBucketTime.getTime() + intervalMs)
   }
 
   return processedData

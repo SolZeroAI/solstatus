@@ -86,24 +86,35 @@ export const getTimeBucketStart = (timestampMs: number, range: TimeRange): numbe
 
 type ChartDomain = [number | "auto", number | "auto"]
 
-const rangeStart = (range: TimeRange, now: Date): number => {
+export interface TimeRangeWindow {
+  readonly start: Date
+  readonly intervalMs: number
+  readonly pointCount: number
+}
+
+// The uptime query and both charts walk the same window. One table keeps the
+// start, the bucket size, and the bucket count from drifting apart.
+export const timeRangeWindow = (range: TimeRange, now: Date): TimeRangeWindow => {
   switch (range) {
     case "30m":
-      return getUnixTime(subMinutes(now, 30))
+      return { start: subMinutes(now, 30), intervalMs: 30_000, pointCount: 60 }
     case "1h":
-      return getUnixTime(subHours(now, 1))
+      return { start: subHours(now, 1), intervalMs: 60_000, pointCount: 60 }
     case "3h":
-      return getUnixTime(subHours(now, 3))
+      return { start: subHours(now, 3), intervalMs: 120_000, pointCount: 90 }
     case "6h":
-      return getUnixTime(subHours(now, 6))
+      return { start: subHours(now, 6), intervalMs: 300_000, pointCount: 72 }
     case "1d":
-      return getUnixTime(subDays(now, 1))
+      return { start: subDays(now, 1), intervalMs: 900_000, pointCount: 96 }
     case "2d":
-      return getUnixTime(subDays(now, 2))
+      return { start: subDays(now, 2), intervalMs: 1_800_000, pointCount: 96 }
     case "7d":
-      return getUnixTime(subWeeks(now, 1))
+      return { start: subWeeks(now, 1), intervalMs: 7_200_000, pointCount: 84 }
   }
 }
+
+const rangeStart = (range: TimeRange, now: Date): number =>
+  getUnixTime(timeRangeWindow(range, now).start)
 
 /**
  * The x-axis domain in Unix seconds for a chart of time buckets. The domain starts at the
