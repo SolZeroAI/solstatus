@@ -22,7 +22,6 @@ interface LatencyDataPoint {
   gradientColor: string
 }
 
-// Function to determine color based on response time
 const getColorForResponseTime = (responseTime: number): string => {
   if (responseTime < 100) {
     return "#3498DB" // blue
@@ -65,7 +64,6 @@ export function LatencyLimitChart({
     [latency.data],
   )
 
-  // Calculate min/max response times for gradient calculation
   const { minResponseTime, maxResponseTime } = useMemo(() => {
     if (data.length === 0) {
       return { minResponseTime: 0, maxResponseTime: 0 }
@@ -82,7 +80,6 @@ export function LatencyLimitChart({
     }
   }, [data])
 
-  // Generate gradient stops based on response time values and thresholds (Smooth)
   const gradientStops = useMemo(() => {
     const range = maxResponseTime - minResponseTime
 
@@ -95,7 +92,6 @@ export function LatencyLimitChart({
       ]
     }
 
-    // Define thresholds and their corresponding colors
     const thresholds = [
       { value: 100, color: getColorForResponseTime(100) },
       { value: 200, color: getColorForResponseTime(200) },
@@ -105,10 +101,8 @@ export function LatencyLimitChart({
     ]
 
     const stops = []
-    // Add start stop (color for minResponseTime)
     stops.push({ offset: 0, color: getColorForResponseTime(minResponseTime) })
 
-    // Add stops for each threshold within the data range
     for (const t of thresholds) {
       if (t.value >= minResponseTime && t.value <= maxResponseTime) {
         const offsetPercent = ((t.value - minResponseTime) / range) * 100
@@ -116,10 +110,8 @@ export function LatencyLimitChart({
       }
     }
 
-    // Add end stop (color for maxResponseTime)
     stops.push({ offset: 100, color: getColorForResponseTime(maxResponseTime) })
 
-    // Sort, clamp, format, and remove duplicates
     return (
       stops
         .sort((a, b) => a.offset - b.offset)
@@ -145,12 +137,10 @@ export function LatencyLimitChart({
     )
   }, [minResponseTime, maxResponseTime])
 
-  // Show placeholder when loading
   if (isLoading) {
     return <Skeleton className="w-full h-full" style={{ height }} />
   }
 
-  // Show message when no data
   if (!data || data.length === 0) {
     return (
       <div className="flex items-center justify-center" style={{ height }}>
@@ -182,8 +172,6 @@ export function LatencyLimitChart({
       <ChartContainer config={chartConfig} className="w-full h-full">
         <LineChart data={data} margin={{ top: 5, right: 5, left: 5, bottom: 5 }}>
           <defs>
-            {/* Vertical gradient for stroke color (Inverted) */}
-            {/* y1=100% (bottom), y2=0% (top) */}
             <linearGradient id="colorResponseTime" x1="0%" y1="100%" x2="0%" y2="0%">
               {gradientStops.map((stop, i) => (
                 <stop

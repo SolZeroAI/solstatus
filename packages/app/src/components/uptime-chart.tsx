@@ -201,7 +201,7 @@ interface CustomUptimeTooltipProps {
     value: number
     dataKey: string
   }>
-  label?: number // timeBucket (timestamp in seconds)
+  label?: number
   range: TimeRange
 }
 
@@ -212,7 +212,7 @@ const CustomUptimeTooltip: React.FC<CustomUptimeTooltipProps> = ({
   range,
 }) => {
   if (active && payload && payload.length && label) {
-    const dataPoint = payload[0].payload // Full data for the time bucket
+    const dataPoint = payload[0].payload
     const date = new Date(label * 1000)
     let formattedTime = ""
 
@@ -361,7 +361,6 @@ export const UptimeChart: React.FC<UptimeChartProps> = memo(
       return [0, Math.max(maxCount, 1)]
     }, [processedData, isLoading])
 
-    // Show full loading state only when there's no data at all
     if (isLoading && processedData.length === 0) {
       return (
         <div className="flex items-center justify-center h-full text-muted-foreground">
@@ -391,7 +390,6 @@ export const UptimeChart: React.FC<UptimeChartProps> = memo(
 
     return (
       <div className="relative h-full" style={{ contain: "layout size paint" }}>
-        {/* Show loading overlay on top of existing chart */}
         {isLoading && processedData.length > 0 && (
           <ChartLoadingOverlay message="Updating uptime data..." />
         )}
@@ -432,7 +430,6 @@ export const UptimeChart: React.FC<UptimeChartProps> = memo(
                   }}
                 />
 
-                {/* Single Bar with custom shape renderer */}
                 {/* oxlint-disable-next-line anti-slop/no-shape-in-symbol-names -- Recharts owns the Bar shape prop name. */}
                 <Bar dataKey="totalHeight" shape={CustomBar} isAnimationActive={false} />
                 <Tooltip

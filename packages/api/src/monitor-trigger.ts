@@ -181,10 +181,6 @@ export default class MonitorTriggerRPC extends WorkerEntrypoint<MonitorTriggerEn
     )
   }
 
-  //////////////////////////////////////////////////////////////////////
-  // Monitor DO RPC methods
-  //////////////////////////////////////////////////////////////////////
-
   private getTriggerStub(monitorId: string): DurableObjectStub<MonitorTriggerHandle> {
     const id = this.env.MONITOR_TRIGGER.idFromName(monitorId)
 

@@ -227,10 +227,8 @@ function EndpointMonitorDetailPage() {
             onValueChange={(value) => {
               const newTimeRange = value
 
-              // Mark as transitioning immediately
               setIsTransitioning(true)
 
-              // Delay the state update to allow tab animation to complete
               requestAnimationFrame(() => {
                 startTransition(() => {
                   void navigate({
@@ -239,7 +237,6 @@ function EndpointMonitorDetailPage() {
                     search: { range: newTimeRange },
                   })
 
-                  // Clear transitioning state after a delay
                   setTimeout(() => {
                     setIsTransitioning(false)
                   }, 300) // Match tab animation duration

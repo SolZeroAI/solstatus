@@ -18,7 +18,6 @@ export async function handleFailureTracking(
   env: MonitorExecEnv,
 ) {
   if (isExpectedStatus) {
-    // Reset consecutive failures if the check passes
     if (endpointMonitor.consecutiveFailures > 0) {
       await db
         .update(EndpointMonitorsTable)

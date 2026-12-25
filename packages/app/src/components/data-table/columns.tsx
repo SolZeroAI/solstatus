@@ -27,7 +27,6 @@ const displayName = (name: string | null | undefined, url: string) => {
   return textToDisplay.length > 32 ? `${textToDisplay.substring(0, 32)}...` : textToDisplay
 }
 
-// Custom ColumnDef type with optional headerLabel
 export type AppColumnDef<TData> = ColumnDef<TData> & {
   headerLabel?: string
 }

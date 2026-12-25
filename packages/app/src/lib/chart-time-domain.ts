@@ -16,7 +16,6 @@ export const getTimeBucketStart = (timestampMs: number, range: TimeRange): numbe
 
   switch (range) {
     case "30m": {
-      // 30 second buckets for 30 minutes
       const seconds = date.getSeconds()
       const roundedSeconds = Math.floor(seconds / 30) * 30
       const startOfMin = startOfMinute(date)
@@ -30,7 +29,6 @@ export const getTimeBucketStart = (timestampMs: number, range: TimeRange): numbe
     }
 
     case "3h": {
-      // 2 minute buckets for 3 hours
       const minutes = date.getMinutes()
       const roundedMinutes = Math.floor(minutes / 2) * 2
       const startOfHr = startOfHour(date)
@@ -40,7 +38,6 @@ export const getTimeBucketStart = (timestampMs: number, range: TimeRange): numbe
     }
 
     case "6h": {
-      // 5 minute buckets for 6 hours
       const minutes = date.getMinutes()
       const roundedMinutes = Math.floor(minutes / 5) * 5
       const startOfHr = startOfHour(date)
@@ -59,7 +56,6 @@ export const getTimeBucketStart = (timestampMs: number, range: TimeRange): numbe
     }
 
     case "2d": {
-      // 30 minute buckets for 2 days
       const minutes = date.getMinutes()
       const roundedMinutes = Math.floor(minutes / 30) * 30
       const startOfHr = startOfHour(date)

@@ -280,7 +280,6 @@ const LatencyRangeChart: React.FC<LatencyRangeChartProps> = memo(
       return [domainMin, domainMax]
     }, [processedData])
 
-    // Show full loading state only when there's no data at all
     if (isLoading && processedData.length === 0) {
       return (
         <div className="flex items-center justify-center h-full text-muted-foreground">
@@ -299,7 +298,6 @@ const LatencyRangeChart: React.FC<LatencyRangeChartProps> = memo(
 
     return (
       <div className="relative h-full">
-        {/* Show loading overlay on top of existing chart */}
         {isLoading && processedData.length > 0 && (
           <ChartLoadingOverlay message="Updating latency data..." />
         )}

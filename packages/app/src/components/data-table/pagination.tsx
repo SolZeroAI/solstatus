@@ -27,7 +27,6 @@ export function Pagination({ table, totalEndpointMonitors }: PaginationProps) {
   const rowsPerPageId = useId()
   const { pagination } = table.getState()
 
-  // Calculate page count locally to ensure it's consistent
   const pageCount = Math.max(1, Math.ceil(totalEndpointMonitors / pagination.pageSize))
 
   const changePage = React.useCallback(

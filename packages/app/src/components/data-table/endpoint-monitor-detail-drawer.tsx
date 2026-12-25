@@ -150,7 +150,6 @@ export function EndpointMonitorDetailDrawer({
 
             <Separator className="bg-black dark:bg-white" />
 
-            {/* Latest Check Section */}
             <div className="flex flex-col gap-1">
               <span className="font-bold text-center">Latest Check</span>
               {isLoadingCheck ? (

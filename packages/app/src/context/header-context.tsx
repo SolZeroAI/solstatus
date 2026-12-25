@@ -38,7 +38,6 @@ export function HeaderProvider({ children }: { children: ReactNode }) {
 
   const isRefreshEnabled = refreshInterval !== "off"
 
-  // Memoize context values to prevent unnecessary re-renders
   const headerContentValue = useMemo(
     () => ({
       headerLeftContent,
