@@ -48,6 +48,14 @@ export default defineConfig({
     // effect/casting-awareness rejects the SAFETY casts in scripts/e2e/models.ts and stack-options.
     // effect/require-schema-type-alias wants unread aliases for the request schemas.
     // effect/no-service-constructor-imports treats every local make* import as an Effect service.
+    // effect/avoid-react-hooks rejects React state in the dashboard.
+    // effect/prefer-match-over-switch rewrites the chart and time-range switches.
+    // effect/prefer-option-over-null, effect/avoid-try-catch, effect/avoid-untagged-errors,
+    // effect/imperative-loops, effect/use-console-service, effect/use-filesystem-service,
+    // effect/use-path-service, and effect/use-command-executor-service rewrite the monitor
+    // workers, e2e helpers, and React components, which are not Effect programs.
+    // effect/require-filter-metadata wants metadata on Array.filter in those same files.
+    // effect/no-shape-in-symbol-names rejects Recharts `shape` in the uptime chart.
     "effect/throw-in-effect-gen": "error",
     "effect/avoid-any": "error",
     "effect/avoid-ts-ignore": "error",
@@ -109,6 +117,20 @@ export default defineConfig({
     "effect/no-widen-then-assert": "error",
     "effect/no-known-value-widening": "error",
     "effect/no-runtime-typeof": "error",
+    // These already hold. Turn them on so new code cannot drift.
+    // Mutable module state, Object/unknown holes, missing SAFETY comments,
+    // native HTTP/random/temp-file/vm stay out.
+    "effect/avoid-mutable-state": "error",
+    "effect/no-object-parameters": "error",
+    "effect/no-unknown-parameters": "error",
+    "effect/no-unknown-returns": "error",
+    "effect/no-unknown-type-aliases": "error",
+    "effect/no-unsafe-dictionary-type": "error",
+    "effect/require-safety-comment-for-type-assertion": "error",
+    "effect/use-http-client-service": "error",
+    "effect/use-random-service": "error",
+    "effect/use-temp-file-scoped": "error",
+    "effect/vm-in-wrong-file": "error",
   },
   overrides: [
     {
